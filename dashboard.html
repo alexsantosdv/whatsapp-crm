@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Clientes - Painel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <header class="dashboard-header">
+        <div class="header-left">
+            <h1>Painel</h1>
+            <p id="greeting">Bem-vindo de volta!</p>
+        </div>
+        <div class="header-actions">
+            <button id="logoutBtn" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+            <button id="settingsBtn" class="btn btn-secondary settings-btn">
+                <i class="fas fa-cog"></i> Configurações
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-cards">
+            <div class="card" id="clientsCard">
+                <i class="fas fa-users card-icon"></i>
+                <h2>Clientes</h2>
+                <p>Gerencie sua lista de clientes</p>
+            </div>
+            <div class="card" id="serversCard">
+                <i class="fas fa-server card-icon"></i>
+                <h2>Servidores</h2>
+                <p>Visualize e gerencie servidores</p>
+            </div>
+            <div class="card" id="appsCard">
+                <i class="fas fa-th card-icon"></i>
+                <h2>Aplicativos</h2>
+                <p>Gerencie aplicativos</p>
+            </div>
+            <!-- NOVO CARD PARA FINANÇAS -->
+            <div class="card" id="financeCard">
+                <i class="fas fa-chart-line card-icon"></i>
+                <h2>Finanças</h2>
+                <p>Visualize suas receitas e custos</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Configurações</h2>
+                <span class="close-modal" data-modal-id="settingsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Seção de Tema -->
+                <div class="settings-section theme-section">
+                    <h3><i class="fas fa-palette"></i> Tema</h3>
+                    <div class="theme-switch">
+                        <button id="lightThemeBtn" class="theme-btn"><i class="fas fa-sun"></i> Claro</button>
+                        <button id="darkThemeBtn" class="theme-btn"><i class="fas fa-moon"></i> Escuro</button>
+                    </div>
+                </div>
+
+                <!-- Seção de Conta -->
+                <div class="settings-section account-section">
+                    <h3><i class="fas fa-user-circle"></i> Conta</h3>
+                    <div class="account-actions">
+                        <button id="changePasswordBtn" class="btn btn-secondary full-width-btn">
+                            <i class="fas fa-key"></i> Alterar Senha
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seção de Mensagem WhatsApp -->
+                <div class="settings-section whatsapp-section">
+                    <h3><i class="fab fa-whatsapp"></i> Modelo de Mensagem WhatsApp</h3>
+                    <textarea id="whatsappMessage" placeholder="Insira seu modelo de mensagem de lembrete. Ex: Olá {client}, sua assinatura vence em {dueDate}."></textarea>
+                    <button id="saveMessageBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Mensagem
+                    </button>
+                    <p class="hint-text">Use os seguintes placeholders entre chaves `{}` para incluir dados do cliente: `{client}` (Nome), `{username}` (Usuário), `{password}` (Senha), `{application}` (Aplicativo), `{server}` (Servidor), `{macAddress}` (Endereço MAC), `{key}` (Chave), `{price}` (Preço), `{screens}` (Número de Telas), `{dueDate}` (Data de Vencimento), `{whatsappNumber}` (Número de WhatsApp do Cliente).</p>
+                </div>
+
+                <div class="settings-section whatsapp-connection-section">
+                    <h3><i class="fab fa-whatsapp"></i> Conectar WhatsApp</h3>
+                    <p id="whatsappConnectionStatus" class="hint-text">Status: desconectado</p>
+                    <div class="account-actions">
+                        <button type="button" id="connectWhatsappBtn" class="btn btn-primary full-width-btn">
+                            <i class="fas fa-link"></i> Conectar por QR Code
+                        </button>
+                        <button type="button" id="refreshWhatsappStatusBtn" class="btn btn-secondary full-width-btn" style="margin-top: 10px;">
+                            <i class="fas fa-rotate"></i> Atualizar Status
+                        </button>
+                        <button type="button" id="disconnectWhatsappBtn" class="btn btn-secondary full-width-btn" style="margin-top: 10px;">
+                            <i class="fas fa-unlink"></i> Desconectar WhatsApp
+                        </button>
+                    </div>
+                    <div id="whatsappQrContainer" style="display: none; margin-top: 15px; text-align: center;">
+                        <p class="hint-text">Abra o WhatsApp no celular, toque em aparelhos conectados e escaneie este QR Code.</p>
+                        <img id="whatsappQrImage" alt="QR Code do WhatsApp" style="max-width: 260px; width: 100%; border-radius: 12px; border: 1px solid #ddd; background: #fff; padding: 12px;">
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label for="whatsappTestNumber">NÃºmero para teste</label>
+                            <input type="tel" id="whatsappTestNumber" placeholder="Ex: 5511999999999">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsappTestMessage">Mensagem de teste</label>
+                            <textarea id="whatsappTestMessage" rows="4">OlÃ¡! Esta Ã© uma mensagem de teste do sistema.</textarea>
+                        </div>
+                        <button type="button" id="sendWhatsappTestBtn" class="btn btn-primary full-width-btn">
+                            <i class="fas fa-paper-plane"></i> Testar Envio Agora
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section notification-settings-section">
+                    <h3><i class="fas fa-bell"></i> Avisos de Vencimento</h3>
+                    <div class="form-group">
+                        <label for="enableDueDateNotifications">Ativar Avisos de Vencimento</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableDueDateNotifications">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <button id="saveNotificationSettingsBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Configurações de Aviso
+                    </button>
+                </div>
+
+                <!-- Seção de Personalização de Avisos de Vencimento (NOVO LAYOUT) -->
+                <div class="settings-section due-date-alerts-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Personalizar Avisos de Vencimento</h3>
+                    <p class="hint-text">Defina as cores e os dias para os alertas de vencimento na lista de clientes.</p>
+                    <button id="addDueDateAlertBtn" class="btn btn-primary full-width-btn" style="margin-bottom: 15px;">
+                        <i class="fas fa-plus"></i> Adicionar Novo Aviso
+                    </button>
+                    <div id="dueDateAlertsList" class="items-list"></div>
+                </div>
+
+                <!-- Seção Sobre -->
+                <div class="settings-section about-section">
+                    <h3><i class="fas fa-info-circle"></i> Sobre</h3>
+                    <p>Sistema de Gerenciamento de Clientes v1.0</p>
+                    <p class="text-muted">Desenvolvido por Prime Cine Family em 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apps List Modal -->
+    <div id="appsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Aplicativos</h2>
+                <span class="close-modal" data-modal-id="appsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <button id="addNewAppBtn" class="btn btn-primary" style="margin-bottom: 15px;">
+                    <i class="fas fa-plus"></i> Adicionar Novo Aplicativo
+                </button>
+                <div id="appsModalList" class="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add App Modal -->
+    <div id="addAppModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Aplicativo</h2>
+                <span class="close-modal" data-modal-id="addAppModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addAppForm">
+                    <div class="form-group">
+                        <label for="appName">Nome do Aplicativo</label>
+                        <input type="text" id="appName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appUrl">URL do Aplicativo</label>
+                        <input type="url" id="appUrl" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servers List Modal -->
+    <div id="serversModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Servidores</h2>
+                <span class="close-modal" data-modal-id="serversModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <button id="addNewServerBtn" class="btn btn-primary" style="margin-bottom: 15px;">
+                    <i class="fas fa-plus"></i> Adicionar Novo Servidor
+                </button>
+                <div id="serversModalList" class="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Server Modal -->
+    <div id="addServerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Servidor</h2>
+                <span class="close-modal" data-modal-id="addServerModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addServerForm">
+                    <div class="form-group">
+                        <label for="serverName">Nome do Servidor</label>
+                        <input type="text" id="serverName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serverUrl">URL do Servidor</label>
+                        <input type="url" id="serverUrl" required>
+                    </div>
+                    <!-- NOVOS CAMPOS AQUI -->
+                    <div class="form-group">
+                        <label for="serverPrecoPacote">Preço do Pacote de Créditos (R$)</label>
+                        <input type="number" id="serverPrecoPacote" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="serverQtdCreditosPacote">Quantidade de Créditos no Pacote</label>
+                        <input type="number" id="serverQtdCreditosPacote" min="0" placeholder="0">
+                    </div>
+                    <!-- FIM DOS NOVOS CAMPOS -->
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Server Modal (NOVO MODAL PARA EDIÇÃO DE SERVIDOR) -->
+    <div id="editServerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Servidor</h2>
+                <span class="close-modal" data-modal-id="editServerModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editServerForm">
+                    <input type="hidden" id="editServerId">
+                    <div class="form-group">
+                        <label for="editServerName">Nome do Servidor</label>
+                        <input type="text" id="editServerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editServerUrl">URL do Servidor</label>
+                        <input type="url" id="editServerUrl" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editServerPrecoPacote">Preço do Pacote de Créditos (R$)</label>
+                        <input type="number" id="editServerPrecoPacote" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="editServerQtdCreditosPacote">Quantidade de Créditos no Pacote</label>
+                        <input type="number" id="editServerQtdCreditosPacote" min="0" placeholder="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Atualizar Servidor</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Due Date Alert Modal -->
+    <div id="addEditDueDateAlertModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="addEditDueDateAlertModalTitle">Adicionar Aviso de Vencimento</h2>
+                <span class="close-modal" data-modal-id="addEditDueDateAlertModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="dueDateAlertForm">
+                    <input type="hidden" id="dueDateAlertId">
+                    <div class="form-group">
+                        <label for="alertDays">Dias antes do vencimento (0 para vencido, 1 para amanhã)</label>
+                        <input type="number" id="alertDays" min="-365" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertColor">Cor do Aviso</label>
+                        <input type="color" id="alertColor" value="#007bff" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar Aviso</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Alterar Senha</h2>
+                <span class="close-modal" data-modal-id="changePasswordModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Senha Atual</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Nova Senha</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Senha</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Cost Modal -->
+    <div id="viewCostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="viewCostModalTitle">Custo do Servidor</h2>
+                <span class="close-modal" data-modal-id="viewCostModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Custo por Crédito:</label>
+                    <p id="costPerCredit" style="font-size: 1.2rem; font-weight: bold;"></p>
+                </div>
+                <hr style="margin: 20px 0; border-color: var(--light-border);">
+                <h3>Calcular Custo Total</h3>
+                <div class="form-group">
+                    <label for="creditsToCalculate">Número de Meses/Créditos:</label>
+                    <input type="number" id="creditsToCalculate" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Custo Total Estimado:</label>
+                    <p id="estimatedTotalCost" style="font-size: 1.2rem; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // As variáveis 'auth' e 'db' são globais e vêm de 'firebase-init.js'
+            // Não é necessário redeclará-las aqui.
+
+            // Check auth state
+            auth.onAuthStateChanged(user => {
+                if (!user) {
+                    window.location.href = 'index.html';
+                } else {
+                    const userId = user.uid; 
+                    document.getElementById('greeting').textContent = `Bem-vindo(a), ${user.email}`;
+                    // Funções agora são globais em script.js
+                    loadWhatsappMessage(userId);
+                    loadNotificationSettings(userId); 
+                    loadDueDateAlertSettings(userId); 
+                    loadApplicationsForDashboard(userId); // ALTERADO AQUI
+                }
+            });
+
+            // Navigation
+            document.getElementById('clientsCard').addEventListener('click', () => {
+                window.location.href = 'clients.html';
+            });
+
+            document.getElementById('serversCard').addEventListener('click', () => {
+                const user = auth.currentUser;
+                if (user) {
+                    loadServersForManage(user.uid); // Chama a função unificada
+                    openModal('serversModal');
+                } else {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                }
+            });
+
+            document.getElementById('appsCard').addEventListener('click', () => {
+                const user = auth.currentUser;
+                if (user) {
+                    loadApplicationsForDashboard(user.uid); // ALTERADO AQUI
+                    openModal('appsModal');
+                } else {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                }
+            });
+
+            // NOVO EVENTO PARA O CARD DE FINANÇAS
+            document.getElementById('financeCard').addEventListener('click', () => {
+                window.location.href = 'receita.html';
+            });
+
+            // Settings button
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                const user = auth.currentUser;
+                if (user) {
+                    loadWhatsappMessage(user.uid);
+                    loadNotificationSettings(user.uid);
+                    loadDueDateAlertSettings(user.uid); 
+                    loadWhatsAppConnectionStatus(user.uid);
+                    openModal('settingsModal');
+                } else {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                }
+            });
+
+            // Add new app buttons
+            document.getElementById('addNewAppBtn').addEventListener('click', () => {
+                closeModal('appsModal');
+                document.getElementById('addAppForm').reset(); 
+                openModal('addAppModal');
+            });
+
+            // Add app form (for user-specific applications)
+            document.getElementById('addAppForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('appName').value;
+                const url = document.getElementById('appUrl').value;
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                if (!name || !url) {
+                    alert('Por favor, preencha todos os campos do aplicativo.');
+                    return;
+                }
+
+                try {
+                    // ALTERADO AQUI: Salva na coleção de aplicativos do dashboard
+                    await db.collection('users').doc(user.uid).collection('dashboardApplications').add({ name, url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    document.getElementById('addAppForm').reset();
+                    closeModal('addAppModal');
+                    loadApplicationsForDashboard(user.uid); // Recarrega a lista no modal de gerenciamento (ALTERADO AQUI)
+                    alert('Aplicativo adicionado com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao adicionar aplicativo:', error);
+                    alert('Erro ao adicionar aplicativo: ' + error.message);
+                }
+            });
+
+            // Add new server buttons
+            document.getElementById('addNewServerBtn').addEventListener('click', () => {
+                closeModal('serversModal');
+                document.getElementById('addServerForm').reset(); 
+                openModal('addServerModal');
+            });
+
+            // Add server form (for user-specific servers)
+            document.getElementById('addServerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('serverName').value;
+                const url = document.getElementById('serverUrl').value;
+                const precoPacote = parseFloat(document.getElementById('serverPrecoPacote').value);
+                const qtdCreditosPacote = parseInt(document.getElementById('serverQtdCreditosPacote').value);
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                if (!name || !url) {
+                    alert('Por favor, preencha todos os campos do servidor.');
+                    return;
+                }
+
+                try {
+                    await db.collection('users').doc(user.uid).collection('servers').add({
+                        name,
+                        url,
+                        precoPacote: isNaN(precoPacote) ? 0 : precoPacote, 
+                        qtdCreditosPacote: isNaN(qtdCreditosPacote) ? 0 : qtdCreditosPacote, 
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    document.getElementById('addServerForm').reset();
+                    closeModal('addServerModal');
+                    loadServersForManage(user.uid); // Recarrega a lista no modal de gerenciamento
+                    alert('Servidor adicionado com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao adicionar servidor:', error);
+                    alert('Erro ao adicionar servidor: ' + error.message);
+                }
+            });
+
+            // Edit Server Form (NOVO EVENT LISTENER PARA O MODAL DE EDIÇÃO DE SERVIDOR)
+            document.getElementById('editServerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const serverId = document.getElementById('editServerId').value;
+                const name = document.getElementById('editServerName').value;
+                const url = document.getElementById('editServerUrl').value;
+                const precoPacote = parseFloat(document.getElementById('editServerPrecoPacote').value);
+                const qtdCreditosPacote = parseInt(document.getElementById('editServerQtdCreditosPacote').value);
+
+                if (!name || !url) {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                    return;
+                }
+
+                const serverData = {
+                    name,
+                    url,
+                    precoPacote: isNaN(precoPacote) ? 0 : precoPacote,
+                    qtdCreditosPacote: isNaN(qtdCreditosPacote) ? 0 : qtdCreditosPacote,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    await db.collection('users').doc(user.uid).collection('servers').doc(serverId).update(serverData);
+                    
+                    // Registrar custo na coleção 'expenses' se precoPacote for maior que zero
+                    if (serverData.precoPacote > 0) {
+                        const today = new Date().toISOString().split('T')[0]; // Data atual YYYY-MM-DD
+                        await db.collection('expenses').add({
+                            userId: user.uid,
+                            description: `Custo do pacote do servidor: ${name}`,
+                            amount: serverData.precoPacote,
+                            category: 'Servidores', // Categoria para custos de servidor
+                            date: today,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    }
+
+                    closeModal('editServerModal');
+                    alert('Servidor atualizado com sucesso!');
+                    loadServersForManage(user.uid); // Recarrega a lista de gerenciamento
+                } catch (error) {
+                    console.error('Erro ao atualizar servidor:', error);
+                    alert('Erro ao atualizar servidor: ' + error.message);
+                }
+            });
+
+            // Change password
+            document.getElementById('changePasswordBtn').addEventListener('click', () => {
+                document.getElementById('changePasswordForm').reset(); 
+                openModal('changePasswordModal');
+            });
+
+            document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('As novas senhas não coincidem!');
+                    return;
+                }
+                if (newPassword.length < 6) { 
+                    alert('A nova senha deve ter pelo menos 6 caracteres.');
+                    return;
+                }
+
+                try {
+                    const credential = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+                    await user.reauthenticateWithCredential(credential);
+                    await user.updatePassword(newPassword);
+
+                    alert('Senha atualizada com sucesso!');
+                    closeModal('changePasswordModal');
+                    document.getElementById('changePasswordForm').reset();
+                } catch (error) {
+                    console.error("Change Password Error:", error);
+                    if (error.code === 'auth/wrong-password') {
+                        alert('Senha incorreta. Por favor, verifique sua senha atual.');
+                    } else if (error.code === 'auth/weak-password') {
+                        alert('A nova senha é muito fraca. Por favor, use uma senha mais forte.');
+                    } else if (error.code === 'auth/requires-recent-login') {
+                        alert('Esta operação é sensível e requer autenticação recente. Por favor, insira sua senha novamente.');
+                    } else {
+                        alert('Erro ao atualizar senha: ' + error.message);
+                    }
+                }
+            });
+
+            // WhatsApp message
+            document.getElementById('saveMessageBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const message = document.getElementById('whatsappMessage').value;
+
+                try {
+                    const querySnapshot = await db.collection('whatsappMessages')
+                        .where('userId', '==', user.uid)
+                        .get();
+
+                    if (querySnapshot.empty) {
+                        await db.collection('whatsappMessages').add({
+                            userId: user.uid,
+                            message,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    } else {
+                        querySnapshot.forEach(async (doc) => {
+                            await db.collection('whatsappMessages').doc(doc.id).update({ message, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                        });
+                    }
+
+                    alert('Modelo de mensagem salvo com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar mensagem:', error);
+                    alert('Erro ao salvar modelo de mensagem: ' + error.message);
+                }
+            });
+
+            // Save Notification Settings
+            document.getElementById('saveNotificationSettingsBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const enableNotifications = document.getElementById('enableDueDateNotifications').checked;
+
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        enableDueDateNotifications: enableNotifications
+                    }, { merge: true }); 
+                    alert('Configurações de aviso salvas com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar configurações de aviso:', error);
+                    alert('Erro ao salvar configurações de aviso: ' + error.message);
+                }
+            });
+
+            // NEW: Add Due Date Alert Button
+            document.getElementById('addDueDateAlertBtn').addEventListener('click', () => {
+                document.getElementById('addEditDueDateAlertModalTitle').textContent = 'Adicionar Aviso de Vencimento';
+                document.getElementById('dueDateAlertForm').reset();
+                document.getElementById('dueDateAlertId').value = ''; 
+                openModal('addEditDueDateAlertModal');
+            });
+
+            // NEW: Save Due Date Alert Form
+            document.getElementById('dueDateAlertForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const alertId = document.getElementById('dueDateAlertId').value;
+                const days = parseInt(document.getElementById('alertDays').value);
+                const color = document.getElementById('alertColor').value;
+
+                if (isNaN(days)) {
+                    alert('Por favor, insira um número válido para os dias.');
+                    return;
+                }
+
+                const alertData = {
+                    days: days,
+                    color: color,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    if (alertId) {
+                        await db.collection('users').doc(user.uid).collection('dueDateAlerts').doc(alertId).update(alertData);
+                        alert('Aviso de vencimento atualizado com sucesso!');
+                    } else {
+                        await db.collection('users').doc(user.uid).collection('dueDateAlerts').add(alertData);
+                        alert('Aviso de vencimento adicionado com sucesso!');
+                    }
+                    closeModal('addEditDueDateAlertModal');
+                    loadDueDateAlertSettings(user.uid); 
+                } catch (error) {
+                    console.error('Erro ao salvar aviso de vencimento:', error);
+                    alert('Erro ao salvar aviso de vencimento: ' + error.message);
+                }
+            });
+
+            // Lógica para o cálculo do custo no modal viewCostModal
+            const creditsToCalculateInput = document.getElementById('creditsToCalculate');
+            if (creditsToCalculateInput) {
+                creditsToCalculateInput.addEventListener('input', function() {
+                    const costPerCreditText = document.getElementById('costPerCredit').textContent;
+                    // Remove "R$" e substitui vírgula por ponto para parseFloat
+                    const costPerCredit = parseFloat(costPerCreditText.replace('R$', '').replace(',', '.').trim());
+                    const numCredits = parseInt(this.value);
+
+                    if (!isNaN(costPerCredit) && !isNaN(numCredits) && numCredits >= 0) {
+                        const totalCost = costPerCredit * numCredits;
+                        document.getElementById('estimatedTotalCost').textContent = `R$ ${totalCost.toFixed(2).replace('.', ',')}`;
+                    } else {
+                        document.getElementById('estimatedTotalCost').textContent = 'R$ 0,00';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

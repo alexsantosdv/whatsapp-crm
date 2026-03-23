@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Clientes - Finanças</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Adicionado para gráficos -->
+</head>
+<body class="light-theme">
+    <header class="clients-header">
+        <div class="header-left">
+            <h1>Finanças</h1>
+            <p>Visão geral das suas receitas e pagamentos</p>
+        </div>
+        <div class="header-actions">
+            <button id="backToDashboard" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Painel
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+            <button id="settingsBtn" class="btn btn-secondary settings-btn">
+                <i class="fas fa-cog"></i> Configurações
+            </button>
+        </div>
+    </header>
+
+    <main class="clients-main">
+        <!-- Cards de Resumo Financeiro -->
+        <!-- Cards de Resumo Financeiro -->
+        <div class="dashboard-cards finance-summary-cards">
+            <div class="card" id="grossProfitMonthCard">
+                <i class="fas fa-money-bill-wave card-icon"></i>
+                <h2>Lucro Bruto do Mês</h2>
+                <p id="grossProfitMonthValue">R$ 0,00</p>
+            </div>
+            <div class="card" id="netProfitMonthCard">
+                <i class="fas fa-chart-line card-icon"></i>
+                <h2>Lucro Líquido do Mês</h2>
+                <p id="netProfitMonthValue" style="font-weight: bold;"></p>
+            </div>
+            <div class="card" id="stillToReceiveMonthCard">
+                <i class="fas fa-hourglass-half card-icon"></i>
+                <h2>Ainda Será Recebido Esse Mês</h2>
+                <p id="stillToReceiveMonthValue">R$ 0,00</p>
+            </div>
+            <div class="card" id="overdueMonthCard">
+                <i class="fas fa-exclamation-triangle card-icon"></i>
+                <h2>Atrasados Deste Mês</h2>
+                <p id="overdueMonthValue">R$ 0,00</p>
+            </div>
+            <div class="card" id="newClientsMonthCard">
+                <i class="fas fa-user-plus card-icon"></i>
+                <h2>Novos Clientes (Mês)</h2>
+                <p id="newClientsMonthValue">0</p>
+            </div>
+            <div class="card" id="serverCostMonthCard">
+                <i class="fas fa-dollar-sign card-icon"></i>
+                <h2>Despesas de Servidores</h2>
+                <p id="serverCostMonthValue">R$ 0,00</p>
+            </div>
+        </div>
+
+        <!-- Seção de Detalhes dos Atrasados Deste Mês -->
+        <div class="clients-list-container" style="margin-top: 30px;">
+            <h2>Detalhes dos Atrasados Deste Mês</h2>
+            <div class="table-responsive">
+                <table id="overdueClientsTable">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Aplicativo</th>
+                            <th>Valor</th>
+                            <th>Data Vencimento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overdueClientsTableBody">
+                        <!-- Clientes com receita atrasada serão adicionados aqui dinamicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Seção de Registro e Detalhes de Despesas -->
+        <div class="clients-list-container" style="margin-top: 30px;">
+            <h2>Registro de Despesas</h2>
+            <form id="expenseForm" class="client-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expenseDescription">Descrição</label>
+                        <input type="text" id="expenseDescription" required placeholder="Ex: Pacote de créditos Servidor X">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Valor (R$)</label>
+                        <input type="number" id="expenseAmount" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expenseDate">Data da Despesa</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseCategory">Categoria</label>
+                        <select id="expenseCategory">
+                            <option value="Servidores">Servidores</option>
+                            <option value="Aplicativos">Aplicativos</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Despesa</button>
+            </form>
+
+            <h2 style="margin-top: 30px;">Histórico de Despesas</h2>
+            <div class="table-responsive">
+                <table id="expensesTable">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensesTableBody">
+                        <!-- Despesas serão adicionadas aqui dinamicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Seção de Gráfico de Receita Mensal -->
+        <div class="clients-list-container" style="margin-top: 30px;">
+            <h2>Receita Mensal (Últimos 6 Meses)</h2>
+            <div style="width: 100%; max-width: 800px; margin: 0 auto;">
+                <canvas id="monthlyRevenueChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modais (copiados de dashboard.html para manter a funcionalidade) -->
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Configurações</h2>
+                <span class="close-modal" data-modal-id="settingsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Seção de Tema -->
+                <div class="settings-section theme-section">
+                    <h3><i class="fas fa-palette"></i> Tema</h3>
+                    <div class="theme-switch">
+                        <button id="lightThemeBtn" class="theme-btn"><i class="fas fa-sun"></i> Claro</button>
+                        <button id="darkThemeBtn" class="theme-btn"><i class="fas fa-moon"></i> Escuro</button>
+                    </div>
+                </div>
+
+                <!-- Seção de Conta -->
+                <div class="settings-section account-section">
+                    <h3><i class="fas fa-user-circle"></i> Conta</h3>
+                    <div class="account-actions">
+                        <!-- <button id="changeEmailBtn" class="btn btn-secondary full-width-btn">
+                            <i class="fas fa-envelope"></i> Alterar Email
+                        </button> -->
+                        <button id="changePasswordBtn" class="btn btn-secondary full-width-btn">
+                            <i class="fas fa-key"></i> Alterar Senha
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seção de Mensagem WhatsApp -->
+                <div class="settings-section whatsapp-section">
+                    <h3><i class="fab fa-whatsapp"></i> Modelo de Mensagem WhatsApp</h3>
+                    <textarea id="whatsappMessage" placeholder="Insira seu modelo de mensagem de lembrete. Ex: Olá {client}, sua assinatura vence em {dueDate}."></textarea>
+                    <button id="saveMessageBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Mensagem
+                    </button>
+                    <p class="hint-text">Use os seguintes placeholders entre chaves {} para incluir dados do cliente: {client} (Nome), {username} (Usuário), {password} (Senha), {application} (Aplicativo), {server} (Servidor), {macAddress} (Endereço MAC), {key} (Chave), {price} (Preço), {screens} (Número de Telas), {dueDate} (Data de Vencimento), {whatsappNumber} (Número de WhatsApp do Cliente).</p>
+                </div>
+
+                <!-- Seção de Configurações de Aviso -->
+                <div class="settings-section notification-settings-section">
+                    <h3><i class="fas fa-bell"></i> Avisos de Vencimento</h3>
+                    <div class="form-group">
+                        <label for="enableDueDateNotifications">Ativar Avisos de Vencimento</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableDueDateNotifications">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <button id="saveNotificationSettingsBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Configurações de Aviso
+                    </button>
+                </div>
+
+                <!-- Seção de Personalização de Avisos de Vencimento (NOVO LAYOUT) -->
+                <div class="settings-section due-date-alerts-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Personalizar Avisos de Vencimento</h3>
+                    <p class="hint-text">Defina as cores e os dias para os alertas de vencimento na lista de clientes.</p>
+
+                    <div class="alert-settings-grid">
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <label for="alertExpiredColor">Vencido (<= 0 dias)</label>
+                            </div>
+                            <input type="color" id="alertExpiredColor" value="#dc3545">
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <label for="alertDueTomorrowColor">Vence Amanhã (= 1 dia)</label>
+                            </div>
+                            <input type="color" id="alertDueTomorrowColor" value="#ff9800">
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-clock"></i>
+                                <label for="alertSoonYellowColor">Vence em Breve (Amarelo)</label>
+                            </div>
+                            <input type="color" id="alertSoonYellowColor" value="#ffc107">
+                            <input type="number" id="alertSoonYellowDays" value="3" min="0" class="days-input">
+                            <span class="days-label">dias</span>
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-calendar-check"></i>
+                                <label for="alertSoonBlueColor">Vence em Breve (Azul)</label>
+                            </div>
+                            <input type="color" id="alertSoonBlueColor" value="#007bff">
+                            <input type="number" id="alertSoonBlueDays" value="7" min="0" class="days-input">
+                            <span class="days-label">dias</span>
+                        </div>
+                    </div>
+                    
+                    <button id="saveDueDateAlertsBtn" class="btn btn-primary full-width-btn" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i> Salvar Personalização de Avisos
+                    </button>
+                </div>
+
+                <div class="settings-section about-section">
+                    <h3><i class="fas fa-info-circle"></i> Sobre</h3>
+                    <p>Sistema de Gerenciamento de Clientes v1.0</p>
+                    <p class="text-muted">Desenvolvido por Sua Empresa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Alterar Senha</h2>
+                <span class="close-modal" data-modal-id="changePasswordModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Senha Atual</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Nova Senha</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Senha</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Use as variáveis globais auth e db do firebase-init.js
+            // const auth = firebase.auth(); // Removido
+            // const db = firebase.firestore(); // Removido
+
+            // Check auth state
+            auth.onAuthStateChanged(user => {
+                if (!user) {
+                    window.location.href = 'index.html';
+                } else {
+                    const userId = user.uid;
+                    loadFinanceData(userId); // Carrega os dados financeiros
+                    loadOverdueClients(userId); // Carrega a tabela de clientes atrasados
+                    loadMonthlyRevenueChart(userId); // Carrega o gráfico de receita mensal
+                    loadWhatsappMessage(userId); // Para o modal de configurações
+                    loadNotificationSettings(userId); // Para o modal de configurações
+                    // loadDueDateAlertSettings(userId); // REMOVED: This will be called when the modal opens
+                    loadExpenses(userId); // NOVO: Carrega as despesas ao iniciar
+                }
+            });
+
+            // Navigation
+            document.getElementById('backToDashboard').addEventListener('click', () => {
+                window.location.href = 'dashboard.html';
+            });
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                auth.signOut();
+            });
+
+            // Settings button
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                const user = auth.currentUser ;
+                if (user) {
+                    loadWhatsappMessage(user.uid);
+                    loadNotificationSettings(user.uid);
+                    loadDueDateAlertSettings(user.uid); // ADDED: Call when settings modal opens
+                    openModal('settingsModal');
+                } else {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                }
+            });
+
+            // Funções para carregar dados financeiros
+            function isSameMonth(date, month, year) {
+                return date && date.getMonth() === month && date.getFullYear() === year;
+            }
+
+            function parseLocalDate(dateString) {
+                if (!dateString) return null;
+                const date = new Date(dateString + 'T00:00:00');
+                return Number.isNaN(date.getTime()) ? null : date;
+            }
+
+            async function loadFinanceData(userId) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const currentMonth = today.getMonth();
+                const currentYear = today.getFullYear();
+
+                let grossProfitMonth = 0;
+                let stillToReceiveMonth = 0;
+                let overdueMonth = 0;
+                let newClientsMonth = 0;
+                let serverCostMonth = 0;
+
+                try {
+                    const clientsSnapshot = await db.collection('clients')
+                        .where('userId', '==', userId)
+                        .get();
+
+                    clientsSnapshot.forEach(doc => {
+                        const client = doc.data();
+                        const value = Number(client.price) || 0;
+                        const dueDate = parseLocalDate(client.dueDate);
+                        const createdAt = client.createdAt && typeof client.createdAt.toDate === 'function'
+                            ? client.createdAt.toDate()
+                            : null;
+                        if (createdAt && createdAt.getMonth() === currentMonth && createdAt.getFullYear() === currentYear) {
+                            newClientsMonth++;
+                        }
+
+                        // Soma cliente por cliente para formar o bruto real da base ativa.
+                        grossProfitMonth += value;
+
+                        if (!dueDate || Number.isNaN(dueDate.getTime())) {
+                            return;
+                        }
+
+                        const isCurrentMonthDueDate =
+                            dueDate.getMonth() === currentMonth && dueDate.getFullYear() === currentYear;
+
+                        if (isCurrentMonthDueDate) {
+                            if (dueDate >= today) {
+                                stillToReceiveMonth += value;
+                            } else {
+                                overdueMonth += value;
+                            }
+                        }
+                    });
+
+                    const expensesSnapshot = await db.collection('expenses')
+                        .where('userId', '==', userId)
+                        .get();
+
+                    expensesSnapshot.forEach(doc => {
+                        const expense = doc.data();
+                        const expenseDate = expense.date ? new Date(expense.date + 'T00:00:00') : null;
+
+                        if (!expenseDate || Number.isNaN(expenseDate.getTime())) {
+                            return;
+                        }
+
+                        if (expenseDate.getMonth() === currentMonth && expenseDate.getFullYear() === currentYear && expense.category === 'Servidores') {
+                            serverCostMonth += Number(expense.amount) || 0;
+                        }
+                    });
+
+                    const netProfitMonth = grossProfitMonth - serverCostMonth;
+
+                    document.getElementById('grossProfitMonthValue').textContent = `R$ ${grossProfitMonth.toFixed(2).replace('.', ',')}`;
+                    document.getElementById('netProfitMonthValue').textContent = `R$ ${netProfitMonth.toFixed(2).replace('.', ',')}`;
+                    document.getElementById('stillToReceiveMonthValue').textContent = `R$ ${stillToReceiveMonth.toFixed(2).replace('.', ',')}`;
+                    document.getElementById('overdueMonthValue').textContent = `R$ ${overdueMonth.toFixed(2).replace('.', ',')}`;
+                    document.getElementById('newClientsMonthValue').textContent = newClientsMonth;
+                    document.getElementById('serverCostMonthValue').textContent = `R$ ${serverCostMonth.toFixed(2).replace('.', ',')}`;
+
+                    const profitEl = document.getElementById('netProfitMonthValue');
+                    profitEl.style.color = netProfitMonth >= 0 ? 'green' : 'red';
+                } catch (error) {
+                    console.error('Erro ao carregar dados financeiros:', error);
+                    alert('Erro ao carregar dados financeiros: ' + error.message);
+                }
+            }
+            async function loadMonthlyRevenueChart(userId) {
+                const ctxElement = document.getElementById('monthlyRevenueChart');
+                if (!ctxElement) return; // Adicionado para robustez
+                const ctx = ctxElement.getContext('2d');
+                
+                // Destrói o gráfico existente se houver um para evitar sobreposição
+                if (Chart.getChart(ctxElement)) {
+                    Chart.getChart(ctxElement).destroy();
+                }
+
+                const today = new Date();
+                const currentMonth = today.getMonth();
+                const currentYear = today.getFullYear();
+                
+                // Prepara os últimos 6 meses
+                const months = [];
+                const revenueData = [];
+                
+                for (let i = 5; i >= 0; i--) {
+                    const date = new Date(currentYear, currentMonth - i, 1);
+                    const monthName = date.toLocaleDateString('pt-BR', { month: 'short' });
+                    months.push(monthName.charAt(0).toUpperCase() + monthName.slice(1));
+                    revenueData.push(0); // Inicializa com zero
+                }
+                
+                try {
+                    const clientsSnapshot = await db.collection('clients')
+                        .where('userId', '==', userId)
+                        .get();
+                    
+                    clientsSnapshot.forEach(doc => {
+                        const client = doc.data();
+                        const dueDate = new Date(client.dueDate + 'T00:00:00');
+                        const dueMonth = dueDate.getMonth();
+                        const dueYear = dueDate.getFullYear();
+                        
+                        // Verifica em qual dos últimos 6 meses este cliente se encaixa
+                        for (let i = 0; i < 6; i++) {
+                            const targetDate = new Date(currentYear, currentMonth - (5 - i), 1);
+                            if (dueMonth === targetDate.getMonth() && dueYear === targetDate.getFullYear()) {
+                                revenueData[i] += client.price;
+                                break;
+                            }
+                        }
+                    });
+                    
+                    // Cria o gráfico
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: months,
+                            datasets: [{
+                                label: 'Receita Mensal (R$)',
+                                data: revenueData,
+                                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) {
+                                            return 'R$ ' + value.toFixed(2).replace('.', ',');
+                                        }
+                                    }
+                                }
+                            },
+                            plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return 'R$ ' + context.raw.toFixed(2).replace('.', ',');
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    
+                } catch (error) {
+                    console.error('Erro ao carregar dados para o gráfico:', error);
+                    // Fallback para exibir mensagem de erro no canvas
+                    ctx.clearRect(0, 0, ctxElement.width, ctxElement.height);
+                    ctx.font = '16px Roboto';
+                    ctx.fillStyle = 'var(--light-error)';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Erro ao carregar dados do gráfico: ' + error.message, ctxElement.width / 2, ctxElement.height / 2);
+                }
+            }
+
+            // Funções para o modal de configurações (copiadas do dashboard.js)
+            // openModal e closeModal já estão em script.js e são globais
+
+            // Fechar modais ao clicar no X
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal-id');
+                    closeModal(modalId);
+                });
+            });
+
+            // Fechar modais ao clicar fora
+            window.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal')) { // Usa classList.contains para ser mais robusto
+                    closeModal(event.target.id);
+                }
+            });
+
+            // Abrir modais de alteração de email e senha
+            // document.getElementById('changeEmailBtn').addEventListener('click', () => { // Removido
+            //     const user = auth.currentUser;
+            //     if (user) {
+            //         document.getElementById('currentEmail').value = user.email;
+            //         openModal('changeEmailModal');
+            //     }
+            // });
+
+            document.getElementById('changePasswordBtn').addEventListener('click', () => {
+                openModal('changePasswordModal');
+            });
+
+            // Salvar mensagem do WhatsApp
+            document.getElementById('saveMessageBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const message = document.getElementById('whatsappMessage').value;
+                
+                try {
+                    const querySnapshot = await db.collection('whatsappMessages')
+                        .where('userId', '==', user.uid)
+                        .get();
+
+                    if (querySnapshot.empty) {
+                        await db.collection('whatsappMessages').add({
+                            userId: user.uid,
+                            message,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    } else {
+                        querySnapshot.forEach(async (doc) => {
+                            await db.collection('whatsappMessages').doc(doc.id).update({ message, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                        });
+                    }
+                    alert('Modelo de mensagem salvo com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar mensagem:', error);
+                    alert('Erro ao salvar mensagem: ' + error.message);
+                }
+            });
+
+            // Carregar mensagem do WhatsApp
+            async function loadWhatsappMessage(userId) {
+                const whatsappMessageElement = document.getElementById('whatsappMessage');
+                if (!whatsappMessageElement) return; // Adicionado para robustez
+
+                try {
+                    const querySnapshot = await db.collection('whatsappMessages')
+                        .where('userId', '==', userId)
+                        .get();
+
+                    if (!querySnapshot.empty) {
+                        querySnapshot.forEach(doc => {
+                            whatsappMessageElement.value = doc.data().message;
+                        });
+                    } else {
+                        // Default message if none is saved
+                        whatsappMessageElement.value = "Olá {client}, sua assinatura está prestes a expirar. Por favor, renove para evitar a interrupção do serviço.\n\nDetalhes:\nUsuário: {username}\nSenha: {password}\nAplicativo: {application}\nServidor: {server}\nEndereço MAC: {macAddress}\nChave: {key}\nPreço: R$ {price}\nNúmero de Telas: {screens}\nData de Vencimento: {dueDate}\nNúmero de WhatsApp: {whatsappNumber}";
+                    }
+                } catch (error) {
+                    console.error('Erro ao carregar mensagem:', error);
+                }
+            }
+
+            // Configurações de notificação
+            async function loadNotificationSettings(userId) {
+                const enableNotificationsCheckbox = document.getElementById('enableDueDateNotifications');
+                if (!enableNotificationsCheckbox) return; // Adicionado para robustez
+
+                try {
+                    const userDoc = await db.collection('users').doc(userId).get();
+                    if (userDoc.exists) {
+                        const settings = userDoc.data();
+                        // Default true se não estiver definido ou for false
+                        enableNotificationsCheckbox.checked = settings.enableDueDateNotifications !== false; 
+                    } else {
+                        enableNotificationsCheckbox.checked = true; // Padrão se o documento do usuário não existir
+                    }
+                } catch (error) {
+                    console.error('Erro ao carregar configurações:', error);
+                }
+            }
+
+            document.getElementById('saveNotificationSettingsBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const enableNotifications = document.getElementById('enableDueDateNotifications').checked;
+                
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        enableDueDateNotifications: enableNotifications
+                    }, { merge: true }); // Usa merge para atualizar apenas este campo
+                    alert('Configurações salvas com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar configurações:', error);
+                    alert('Erro ao salvar configurações: ' + error.message);
+                }
+            });
+
+            // Configurações de cores para avisos de vencimento
+            // This function is now global in script.js and handles element existence checks
+            // It is called when the settings modal is opened.
+
+            document.getElementById('saveDueDateAlertsBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const settings = {
+                    expiredColor: document.getElementById('alertExpiredColor').value,
+                    dueTomorrowColor: document.getElementById('alertDueTomorrowColor').value,
+                    soonYellowColor: document.getElementById('alertSoonYellowColor').value,
+                    soonYellowDays: parseInt(document.getElementById('alertSoonYellowDays').value) || 3,
+                    soonBlueColor: document.getElementById('alertSoonBlueColor').value,
+                    soonBlueDays: parseInt(document.getElementById('alertSoonBlueDays').value) || 7
+                };
+                
+                // Validação adicional para os dias
+                if (isNaN(settings.soonYellowDays) || settings.soonYellowDays < 0 ||
+                    isNaN(settings.soonBlueDays) || settings.soonBlueDays < 0) {
+                    alert('Por favor, insira um número válido e não negativo para os dias.');
+                    return;
+                }
+                if (settings.soonYellowDays > settings.soonBlueDays && settings.soonBlueDays !== 0) {
+                    alert('Os dias para "Vence em Breve (Amarelo)" não podem ser maiores que os dias para "Vence em Breve (Azul)".');
+                    return;
+                }
+
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        dueDateAlerts: settings
+                    }, { merge: true });
+                    alert('Configurações de cores salvas com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar configurações de cores:', error);
+                    alert('Erro ao salvar configurações de cores: ' + error.message);
+                }
+            });
+
+            // Alterar email (removido do HTML, mas mantido aqui caso queira reativar)
+            // document.getElementById('changeEmailForm').addEventListener('submit', async (e) => {
+            //     e.preventDefault();
+            //     const user = auth.currentUser;
+            //     if (!user) return;
+
+            //     const newEmail = document.getElementById('newEmail').value;
+            //     const password = document.getElementById('emailPassword').value;
+                
+            //     try {
+            //         // Reautentica o usuário
+            //         const credential = firebase.auth.EmailAuthProvider.credential(user.email, password);
+            //         await user.reauthenticateWithCredential(credential);
+                    
+            //         // Atualiza o email
+            //         await user.updateEmail(newEmail);
+                    
+            //         // Atualiza no Firestore
+            //         await db.collection('users').doc(user.uid).update({
+            //             email: newEmail
+            //         });
+                    
+            //         alert('Email atualizado com sucesso!');
+            //         closeModal('changeEmailModal');
+            //     } catch (error) {
+            //         console.error('Erro ao atualizar email:', error);
+            //         alert('Erro ao atualizar email: ' + error.message);
+            //     }
+            // });
+
+            // Alterar senha
+            document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (newPassword !== confirmPassword) {
+                    alert('As senhas não coincidem!');
+                    return;
+                }
+                if (newPassword.length < 6) {
+                    alert('A nova senha deve ter pelo menos 6 caracteres.');
+                    return;
+                }
+                
+                try {
+                    // Reautentica o usuário
+                    const credential = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+                    await user.reauthenticateWithCredential(credential);
+                    
+                    // Atualiza a senha
+                    await user.updatePassword(newPassword);
+                    
+                    alert('Senha atualizada com sucesso!');
+                    closeModal('changePasswordModal');
+                    document.getElementById('changePasswordForm').reset(); // Limpa o formulário
+                } catch (error) {
+                    console.error('Erro ao atualizar senha:', error);
+                    alert('Erro ao atualizar senha: ' + error.message);
+                }
+            });
+
+            // Alternar entre temas claro e escuro
+            document.getElementById('lightThemeBtn').addEventListener('click', () => {
+                document.body.classList.remove('dark-theme');
+                document.body.classList.add('light-theme');
+                saveThemePreference('light');
+            });
+
+            document.getElementById('darkThemeBtn').addEventListener('click', () => {
+                document.body.classList.remove('light-theme');
+                document.body.classList.add('dark-theme');
+                saveThemePreference('dark');
+            });
+
+            async function saveThemePreference(theme) {
+                const user = auth.currentUser;
+                if (!user) return;
+
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        themePreference: theme
+                    }, { merge: true }); // Usa merge para não sobrescrever outros campos
+                } catch (error) {
+                    console.error('Erro ao salvar preferência de tema:', error);
+                }
+            }
+
+            // Carrega o tema salvo
+            async function loadThemePreference(userId) {
+                try {
+                    const userDoc = await db.collection('users').doc(userId).get();
+                    if (userDoc.exists && userDoc.data().themePreference === 'dark') {
+                        document.body.classList.remove('light-theme');
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.body.classList.remove('dark-theme'); // Garante que o tema padrão seja light
+                        document.body.classList.add('light-theme');
+                    }
+                } catch (error) {
+                    console.error('Erro ao carregar preferência de tema:', error);
+                }
+            }
+
+            // Carrega o tema ao iniciar (já está no onAuthStateChanged)
+            // auth.onAuthStateChanged(user => {
+            //     if (user) {
+            //         loadThemePreference(user.uid);
+            //     }
+            // });
+        });
+    </script>
+</body>
+</html>
+<div>
+

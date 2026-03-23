@@ -1,0 +1,6 @@
+2026/03/23-12:40:12.496 58cc Reusing MANIFEST C:\Users\USER\Downloads\deploy-68a474b764d5350009501f99\sessions\session-KgIy9VTEbTPRrvB3zcuQrzefUH72\Default\Local Storage\leveldb/MANIFEST-000001
+2026/03/23-12:40:12.515 58cc Recovering log #3
+2026/03/23-12:40:12.521 58cc Reusing old log C:\Users\USER\Downloads\deploy-68a474b764d5350009501f99\sessions\session-KgIy9VTEbTPRrvB3zcuQrzefUH72\Default\Local Storage\leveldb/000003.log 
+2026/03/23-12:41:12.530 12fc Level-0 table #5: started
+2026/03/23-12:41:12.538 12fc Level-0 table #5: 17327 bytes OK
+2026/03/23-12:41:12.541 12fc Delete type=0 #3

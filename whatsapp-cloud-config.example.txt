@@ -1,0 +1,22 @@
+Configure estas variáveis de ambiente no servidor antes de iniciar o projeto:
+
+WHATSAPP_ACCESS_TOKEN=seu_token_permanente_da_meta
+WHATSAPP_PHONE_NUMBER_ID=seu_phone_number_id
+WHATSAPP_BUSINESS_ACCOUNT_ID=seu_waba_id
+WHATSAPP_TEMPLATE_NAME=nome_do_template_aprovado
+WHATSAPP_TEMPLATE_LANGUAGE=pt_BR
+WHATSAPP_GRAPH_VERSION=v23.0
+
+Template esperado para o envio automático:
+- Corpo com 3 variáveis nesta ordem:
+1. Nome do cliente
+2. Data de vencimento
+3. Valor
+
+Exemplo de texto do template:
+Olá {{1}}, seu pagamento vence em {{2}} no valor de {{3}}.
+
+Observações:
+- O template precisa estar aprovado na Meta.
+- O cliente precisa ter consentido em receber mensagens.
+- O envio automático roda no dia exato do vencimento.

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Clientes - Clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <header class="clients-header">
+        <div class="header-left">
+            <h1>Clientes</h1>
+            <p>Gerencie sua lista de clientes</p>
+        </div>
+        <div class="header-actions">
+            <button id="backToDashboard" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Painel
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+            <button id="settingsBtn" class="btn btn-secondary settings-btn">
+                <i class="fas fa-cog"></i> Configurações
+            </button>
+        </div>
+    </header>
+
+    <main class="clients-main">
+        <div class="client-form-container">
+            <h2>Adicionar Novo Cliente</h2>
+            <form id="clientForm" class="client-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientName">Nome</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientUsername">Usuário</label>
+                        <input type="text" id="clientUsername" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientPassword">Senha</label>
+                        <input type="text" id="clientPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientApplication">Aplicativo</label>
+                        <div class="input-with-buttons">
+                            <select id="clientApplication" required>
+                                <option value="">Selecione o Aplicativo</option>
+                            </select>
+                            <button type="button" class="btn-icon add-item-btn" data-modal-id="addAppModal">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button type="button" class="btn-icon remove-item-btn" data-modal-id="appsListModal">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientMac">Endereço MAC</label>
+                        <input type="text" id="clientMac" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientKey">Chave</label>
+                        <input type="text" id="clientKey" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientServer">Servidor</label>
+                        <div class="input-with-buttons">
+                            <select id="clientServer" required>
+                                <option value="">Selecione o Servidor</option>
+                            </select>
+                            <button type="button" class="btn-icon add-item-btn" data-modal-id="addServerModal">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button type="button" class="btn-icon remove-item-btn" data-modal-id="serversListModal">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPrice">Preço</label>
+                        <input type="number" id="clientPrice" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientScreens">Número de Telas</label>
+                        <input type="number" id="clientScreens" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientDueDate">Data de Vencimento</label>
+                        <div class="date-input">
+                            <input type="date" id="clientDueDate" required>
+                            <button type="button" id="setOneMonth" class="btn btn-secondary">+1 Mês</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientPhone">Número de Telefone (WhatsApp)</label>
+                        <input type="tel" id="clientPhone" placeholder="Ex: 5511987654321">
+                    </div>
+                    <div class="form-group">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+            </form>
+        </div>
+
+        <div class="clients-list-container">
+            <h2>Lista de Clientes (<span id="clientCount">0</span>)</h2>
+            <div class="table-responsive">
+                <table id="clientsTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Usuário</th>
+                            <th>Aplicativo</th>
+                            <th>Servidor</th>
+                            <th>Data de Vencimento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="editClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Cliente</h2>
+                <span class="close-modal" data-modal-id="editClientModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editClientForm">
+                    <input type="hidden" id="editClientId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientName">Nome</label>
+                            <input type="text" id="editClientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editClientUsername">Usuário</label>
+                            <input type="text" id="editClientUsername" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientPassword">Senha</label>
+                            <input type="text" id="editClientPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editClientApplication">Aplicativo</label>
+                            <div class="input-with-buttons">
+                                <select id="editClientApplication" required>
+                                    <option value="">Selecione o Aplicativo</option>
+                                </select>
+                                <button type="button" class="btn-icon add-item-btn" data-modal-id="addAppModal">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button type="button" class="btn-icon remove-item-btn" data-modal-id="appsListModal">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientMac">Endereço MAC</label>
+                            <input type="text" id="editClientMac" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editClientKey">Chave</label>
+                            <input type="text" id="editClientKey" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientServer">Servidor</label>
+                            <div class="input-with-buttons">
+                                <select id="editClientServer" required>
+                                    <option value="">Selecione o Servidor</option>
+                                </select>
+                                <button type="button" class="btn-icon add-item-btn" data-modal-id="addServerModal">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button type="button" class="btn-icon remove-item-btn" data-modal-id="serversListModal">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="editClientPrice">Preço</label>
+                            <input type="number" id="editClientPrice" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientScreens">Número de Telas</label>
+                            <input type="number" id="editClientScreens" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editClientDueDate">Data de Vencimento</label>
+                            <input type="date" id="editClientDueDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editClientPhone">Número de Telefone (WhatsApp)</label>
+                            <input type="tel" id="editClientPhone" placeholder="Ex: 5511987654321">
+                        </div>
+                        <div class="form-group">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Atualizar Cliente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="whatsappModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Enviar Mensagem WhatsApp</h2>
+                <span class="close-modal" data-modal-id="whatsappModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="whatsappNumber">Número de Telefone do Cliente</label>
+                    <input type="tel" id="whatsappNumber" placeholder="55XXXXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsappPreview">Prévia da Mensagem</label>
+                    <textarea id="whatsappPreview" rows="6" readonly></textarea>
+                </div>
+                <button id="sendWhatsappBtn" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Enviar Mensagem
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addAppModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Aplicativo</h2>
+                <span class="close-modal" data-modal-id="addAppModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addAppForm">
+                    <div class="form-group">
+                        <label for="appName">Nome do Aplicativo</label>
+                        <input type="text" id="appName" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="addServerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Servidor</h2>
+                <span class="close-modal" data-modal-id="addServerModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addServerForm">
+                    <div class="form-group">
+                        <label for="serverName">Nome do Servidor</label>
+                        <input type="text" id="serverName" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="appsListModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Gerenciar Aplicativos</h2>
+                <span class="close-modal" data-modal-id="appsListModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="appsList" class="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="serversListModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Gerenciar Servidores</h2>
+                <span class="close-modal" data-modal-id="serversListModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="serversList" class="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Configurações</h2>
+                <span class="close-modal" data-modal-id="settingsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section theme-section">
+                    <h3><i class="fas fa-palette"></i> Tema</h3>
+                    <div class="theme-switch">
+                        <button id="lightThemeBtn" class="theme-btn"><i class="fas fa-sun"></i> Claro</button>
+                        <button id="darkThemeBtn" class="theme-btn"><i class="fas fa-moon"></i> Escuro</button>
+                    </div>
+                </div>
+
+                <div class="settings-section account-section">
+                    <h3><i class="fas fa-user-circle"></i> Conta</h3>
+                    <div class="account-actions">
+                        <button id="changePasswordBtn" class="btn btn-secondary full-width-btn">
+                            <i class="fas fa-key"></i> Alterar Senha
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section whatsapp-section">
+                    <h3><i class="fab fa-whatsapp"></i> Modelo de Mensagem WhatsApp</h3>
+                    <textarea id="whatsappMessage" placeholder="Insira seu modelo de mensagem de lembrete. Ex: Olá {client}, sua assinatura vence em {dueDate}."></textarea>
+                    <button id="saveMessageBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Mensagem
+                    </button>
+                    <p class="hint-text">Use os seguintes placeholders entre chaves `{}` para incluir dados do cliente: `{client}` (Nome), `{username}` (Usuário), `{password}` (Senha), `{application}` (Aplicativo), `{server}` (Servidor), `{macAddress}` (Endereço MAC), `{key}` (Chave), `{price}` (Preço), `{screens}` (Número de Telas), `{dueDate}` (Data de Vencimento), `{whatsappNumber}` (Número de WhatsApp do Cliente).</p>
+                </div>
+
+                <div class="settings-section notification-settings-section">
+                    <h3><i class="fas fa-bell"></i> Avisos de Vencimento</h3>
+                    <div class="form-group">
+                        <label for="enableDueDateNotifications">Ativar Avisos de Vencimento</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableDueDateNotifications">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <button id="saveNotificationSettingsBtn" class="btn btn-primary full-width-btn">
+                        <i class="fas fa-save"></i> Salvar Configurações de Aviso
+                    </button>
+                </div>
+
+                <div class="settings-section due-date-alerts-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Personalizar Avisos de Vencimento</h3>
+                    <p class="hint-text">Defina as cores e os dias para os alertas de vencimento na lista de clientes.</p>
+
+                    <div class="alert-settings-grid">
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <label for="alertExpiredColor">Vencido (<= 0 dias)</label>
+                            </div>
+                            <input type="color" id="alertExpiredColor" value="#dc3545">
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <label for="alertDueTomorrowColor">Vence Amanhã (= 1 dia)</label>
+                            </div>
+                            <input type="color" id="alertDueTomorrowColor" value="#ff9800">
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-clock"></i>
+                                <label for="alertSoonYellowColor">Vence em Breve (Amarelo)</label>
+                            </div>
+                            <input type="color" id="alertSoonYellowColor" value="#ffc107">
+                            <input type="number" id="alertSoonYellowDays" value="3" min="0" class="days-input">
+                            <span class="days-label">dias</span>
+                        </div>
+
+                        <div class="alert-setting-item">
+                            <div class="alert-setting-label">
+                                <i class="fas fa-calendar-check"></i>
+                                <label for="alertSoonBlueColor">Vence em Breve (Azul)</label>
+                            </div>
+                            <input type="color" id="alertSoonBlueColor" value="#007bff">
+                            <input type="number" id="alertSoonBlueDays" value="7" min="0" class="days-input">
+                            <span class="days-label">dias</span>
+                        </div>
+                    </div>
+                    
+                    <button id="saveDueDateAlertsBtn" class="btn btn-primary full-width-btn" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i> Salvar Personalização de Avisos
+                    </button>
+                </div>
+
+                <div class="settings-section about-section">
+                    <h3><i class="fas fa-info-circle"></i> Sobre</h3>
+                    <p>Sistema de Gerenciamento de Clientes v1.0</p>
+                    <p class="text-muted">Desenvolvido por Sua Empresa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Alterar Senha</h2>
+                <span class="close-modal" data-modal-id="changePasswordModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Senha Atual</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Nova Senha</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Senha</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOVO MODAL PARA RENOVAR SERVIDOR -->
+    <div id="renewServerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="renewServerModalTitle">Renovar Servidor</h2>
+                <span class="close-modal" data-modal-id="renewServerModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nome do Servidor:</label>
+                    <p id="renewServerName" style="font-size: 1.1rem; font-weight: bold;"></p>
+                </div>
+                <div class="form-group">
+                    <label>URL do Servidor:</label>
+                    <p id="renewServerUrl" style="font-size: 1.1rem;"></p>
+                </div>
+                <div class="form-group">
+                    <label>Custo por Crédito:</label>
+                    <p id="renewCostPerCredit" style="font-size: 1.1rem; font-weight: bold;"></p>
+                </div>
+                <button id="openRenewServerBtn" class="btn btn-primary full-width-btn">
+                    <i class="fas fa-external-link-alt"></i> Abrir Servidor
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // As variáveis 'auth' e 'db' são globais e vêm de 'firebase-init.js'
+            // Não é necessário redeclará-las aqui.
+
+            auth.onAuthStateChanged(user => {
+                if (!user) {
+                    window.location.href = 'index.html';
+                } else {
+                    // Funções agora são globais em script.js
+                    loadApplicationsForSelect(user.uid); 
+                    loadServersForSelect(user.uid);      
+                    loadClients(user.uid); // Esta função será modificada para atualizar a contagem
+                    loadApplicationsForClients(user.uid); // ALTERADO AQUI
+                    loadServersForManage(user.uid);      
+                    loadWhatsappMessage(user.uid);
+                    loadNotificationSettings(user.uid);
+                    loadDueDateAlertSettings(user.uid);
+                }
+            });
+
+            document.getElementById('backToDashboard').addEventListener('click', () => {
+                window.location.href = 'dashboard.html';
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                auth.signOut();
+            });
+
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                const user = auth.currentUser;
+                if (user) {
+                    loadWhatsappMessage(user.uid);
+                    loadNotificationSettings(user.uid);
+                    loadDueDateAlertSettings(user.uid);
+                    openModal('settingsModal');
+                } else {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                }
+            });
+
+            document.getElementById('clientForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                
+                const clientName = document.getElementById('clientName').value;
+                const clientUsername = document.getElementById('clientUsername').value;
+                const clientPassword = document.getElementById('clientPassword').value;
+                const clientApplication = document.getElementById('clientApplication').value;
+                const clientMac = document.getElementById('clientMac').value;
+                const clientKey = document.getElementById('clientKey').value;
+                const clientServer = document.getElementById('clientServer').value;
+                const clientPrice = document.getElementById('clientPrice').value;
+                const clientScreens = document.getElementById('clientScreens').value;
+                const clientDueDate = document.getElementById('clientDueDate').value;
+                const clientPhone = document.getElementById('clientPhone').value;
+
+                if (!clientName || !clientUsername || !clientPassword || !clientApplication || !clientMac || !clientKey || !clientServer || !clientPrice || !clientScreens || !clientDueDate) {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                    return;
+                }
+
+                const client = {
+                    userId: user.uid,
+                    name: clientName,
+                    username: clientUsername,
+                    password: clientPassword,
+                    application: clientApplication,
+                    macAddress: clientMac,
+                    key: clientKey,
+                    server: clientServer,
+                    price: parseFloat(clientPrice),
+                    screens: parseInt(clientScreens),
+                    dueDate: clientDueDate,
+                    phoneNumber: clientPhone,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    await db.collection('clients').add(client);
+                    document.getElementById('clientForm').reset();
+                    alert('Cliente adicionado com sucesso!');
+                    loadClients(user.uid); // Recarrega a lista e atualiza a contagem
+                } catch (error) {
+                    console.error('Erro ao adicionar cliente:', error);
+                    alert('Erro ao adicionar cliente: ' + error.message + '\nVerifique o console para mais detalhes e as regras de segurança do Firestore.');
+                }
+            });
+
+            document.getElementById('setOneMonth').addEventListener('click', () => {
+                const today = new Date();
+                const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
+                const formattedDate = nextMonth.toISOString().split('T')[0];
+                document.getElementById('clientDueDate').value = formattedDate;
+            });
+
+            document.querySelectorAll('.input-with-buttons .add-item-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const modalId = this.dataset.modalId;
+                    openModal(modalId);
+                });
+            });
+
+            document.querySelectorAll('.input-with-buttons .remove-item-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const modalId = this.dataset.modalId;
+                    const user = auth.currentUser;
+                    if (!user) {
+                        alert('Usuário não autenticado. Por favor, faça login novamente.');
+                        return;
+                    }
+                    if (modalId === 'appsListModal') {
+                        loadApplicationsForClients(user.uid); // ALTERADO AQUI
+                    } else if (modalId === 'serversListModal') {
+                        loadServersForManage(user.uid);      
+                    }
+                    openModal(modalId);
+                });
+            });
+
+            document.getElementById('addAppForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const name = document.getElementById('appName').value;
+                if (!name) {
+                    alert('Por favor, insira o nome do aplicativo.');
+                    return;
+                }
+
+                try {
+                    // ALTERADO AQUI: Adiciona à subcoleção de aplicativos de clientes do usuário
+                    await db.collection('users').doc(user.uid).collection('clientApplications').add({ name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    document.getElementById('addAppForm').reset();
+                    closeModal('addAppModal');
+                    loadApplicationsForSelect(user.uid); 
+                    loadApplicationsForClients(user.uid); // Recarrega a lista de gerenciamento (ALTERADO AQUI)
+                    alert('Aplicativo adicionado com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao adicionar aplicativo:', error);
+                    alert('Erro ao adicionar aplicativo: ' + error.message);
+                }
+            });
+
+            document.getElementById('addServerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const name = document.getElementById('serverName').value;
+                if (!name) {
+                    alert('Por favor, insira o nome do servidor.');
+                    return;
+                }
+
+                try {
+                    // Adiciona à subcoleção do usuário
+                    await db.collection('users').doc(user.uid).collection('servers').add({ name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    document.getElementById('addServerForm').reset();
+                    closeModal('addServerModal');
+                    loadServersForSelect(user.uid); 
+                    loadServersForManage(user.uid); 
+                    alert('Servidor adicionado com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao adicionar servidor:', error);
+                    alert('Erro ao adicionar servidor: ' + error.message);
+                }
+            });
+
+            // currentClientForWhatsapp é definido dentro do createClientRow
+            document.getElementById('whatsappPreview').addEventListener('focus', function() {
+                this.select();
+            });
+
+            document.getElementById('sendWhatsappBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                const number = document.getElementById('whatsappNumber').value;
+                const message = document.getElementById('whatsappPreview').value;
+                
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                if (!number) {
+                    alert('Por favor, insira um número de telefone');
+                    return;
+                }
+
+                if (!message) {
+                    alert('A mensagem está vazia.');
+                    return;
+                }
+
+                try {
+                    const token = await user.getIdToken();
+                    const response = await fetch('http://localhost:3000/api/whatsapp/send-message', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            userId: user.uid,
+                            to: number,
+                            message
+                        })
+                    });
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.details || data.error || 'Não foi possível enviar a mensagem.');
+                    }
+
+                    alert('Mensagem enviada com sucesso!');
+                    closeModal('whatsappModal');
+                } catch (error) {
+                    console.error('Erro ao enviar mensagem pelo WhatsApp:', error);
+                    alert('Erro ao enviar mensagem pelo WhatsApp: ' + error.message);
+                }
+            });
+
+            document.getElementById('editClientForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('editClientId').value;
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const editClientName = document.getElementById('editClientName').value;
+                const editClientUsername = document.getElementById('editClientUsername').value;
+                const editClientPassword = document.getElementById('editClientPassword').value;
+                const editClientApplication = document.getElementById('editClientApplication').value;
+                const editClientMac = document.getElementById('editClientMac').value;
+                const editClientKey = document.getElementById('editClientKey').value;
+                const editClientServer = document.getElementById('editClientServer').value;
+                const editClientPrice = parseFloat(document.getElementById('editClientPrice').value);
+                const editClientScreens = parseInt(document.getElementById('editClientScreens').value);
+                const editClientDueDate = document.getElementById('editClientDueDate').value;
+                const editClientPhone = document.getElementById('editClientPhone').value;
+
+
+                if (!editClientName || !editClientUsername || !editClientPassword || !editClientApplication || !editClientMac || !editClientKey || !editClientServer || isNaN(editClientPrice) || isNaN(editClientScreens) || !editClientDueDate) {
+                    alert('Por favor, preencha todos os campos obrigatórios para edição.');
+                    return;
+                }
+                
+                const client = {
+                    name: editClientName,
+                    username: editClientUsername,
+                    password: editClientPassword,
+                    application: editClientApplication,
+                    macAddress: editClientMac,
+                    key: editClientKey,
+                    server: editClientServer,
+                    price: editClientPrice,
+                    screens: editClientScreens,
+                    dueDate: editClientDueDate,
+                    phoneNumber: editClientPhone,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    await db.collection('clients').doc(id).update(client);
+                    closeModal('editClientModal');
+                    alert('Cliente atualizado com sucesso!');
+                    loadClients(user.uid); // Recarrega a lista e atualiza a contagem
+                } catch (error) {
+                    console.error('Erro ao atualizar cliente:', error);
+                    alert('Erro ao atualizar cliente: ' + error.message);
+                }
+            });
+
+            document.getElementById('saveMessageBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const message = document.getElementById('whatsappMessage').value;
+
+                try {
+                    const querySnapshot = await db.collection('whatsappMessages')
+                        .where('userId', '==', user.uid)
+                        .get();
+
+                    if (querySnapshot.empty) {
+                        await db.collection('whatsappMessages').add({
+                            userId: user.uid,
+                            message,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    } else {
+                        querySnapshot.forEach(async (doc) => {
+                            await db.collection('whatsappMessages').doc(doc.id).update({ message, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                        });
+                    }
+
+                    alert('Modelo de mensagem salvo com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao salvar mensagem:', error);
+                    alert('Erro ao salvar modelo de mensagem: ' + error.message);
+                }
+            });
+
+            document.getElementById('saveNotificationSettingsBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                const enableNotifications = document.getElementById('enableDueDateNotifications').checked;
+
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        enableDueDateNotifications: enableNotifications
+                    }, { merge: true });
+                    alert('Configurações de aviso salvas com sucesso!');
+                    loadClients(user.uid); // Recarrega a lista de clientes para aplicar as novas configurações
+                } catch (error) {
+                    console.error('Erro ao salvar configurações de aviso:', error);
+                    alert('Erro ao salvar configurações de aviso: ' + error.message);
+                }
+            });
+
+            document.getElementById('saveDueDateAlertsBtn').addEventListener('click', async () => {
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+
+                const dueDateAlerts = {
+                    expiredColor: document.getElementById('alertExpiredColor').value,
+                    dueTomorrowColor: document.getElementById('alertDueTomorrowColor').value,
+                    soonYellowColor: document.getElementById('alertSoonYellowColor').value,
+                    soonYellowDays: parseInt(document.getElementById('alertSoonYellowDays').value),
+                    soonBlueColor: document.getElementById('alertSoonBlueColor').value,
+                    soonBlueDays: parseInt(document.getElementById('alertSoonBlueDays').value)
+                };
+
+                if (isNaN(dueDateAlerts.soonYellowDays) || dueDateAlerts.soonYellowDays < 0 ||
+                    isNaN(dueDateAlerts.soonBlueDays) || dueDateAlerts.soonBlueDays < 0) {
+                    alert('Por favor, insira um número válido e não negativo para os dias.');
+                    return;
+                }
+                if (dueDateAlerts.soonYellowDays > dueDateAlerts.soonBlueDays && dueDateAlerts.soonBlueDays !== 0) {
+                    alert('Os dias para "Vence em Breve (Amarelo)" não podem ser maiores que os dias para "Vence em Breve (Azul)".');
+                    return;
+                }
+
+                try {
+                    await db.collection('users').doc(user.uid).set({
+                        dueDateAlerts: dueDateAlerts
+                    }, { merge: true });
+                    alert('Personalização de avisos de vencimento salva com sucesso!');
+                    loadClients(user.uid); // Recarrega a lista de clientes para aplicar as novas configurações
+                } catch (error) {
+                    console.error('Erro ao salvar personalização de avisos de vencimento:', error);
+                    alert('Erro ao salvar personalização de avisos de vencimento: ' + error.message);
+                }
+            });
+
+            document.getElementById('changePasswordBtn').addEventListener('click', () => {
+                openModal('changePasswordModal');
+            });
+
+            document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const user = auth.currentUser;
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!user) {
+                    alert('Usuário não autenticado. Por favor, faça login novamente.');
+                    return;
+                }
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('As novas senhas não coincidem!');
+                    return;
+                }
+                if (newPassword.length < 6) { // Firebase minimum password length
+                    alert('A nova senha deve ter pelo menos 6 caracteres.');
+                    return;
+                }
+
+                try {
+                    // 1. Criar uma credencial de reautenticação com o e-mail e senha atuais
+                    const credential = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+
+                    // 2. Reautenticar o usuário com essa credencial
+                    await user.reauthenticateWithCredential(credential);
+
+                    // 3. Se a reautenticação for bem-sucedida, tentar atualizar a senha
+                    await user.updatePassword(newPassword);
+
+                    alert('Senha atualizada com sucesso!');
+                    closeModal('changePasswordModal');
+                    document.getElementById('changePasswordForm').reset();
+                } catch (error) {
+                    console.error("Change Password Error:", error);
+                    // Mensagens de erro mais específicas para o usuário
+                    if (error.code === 'auth/wrong-password') {
+                        alert('Senha incorreta. Por favor, verifique sua senha atual.');
+                    } else if (error.code === 'auth/weak-password') {
+                        alert('A nova senha é muito fraca. Por favor, use uma senha mais forte.');
+                    } else if (error.code === 'auth/requires-recent-login') {
+                        alert('Esta operação é sensível e requer autenticação recente. Por favor, insira sua senha novamente.');
+                    } else {
+                        alert('Erro ao atualizar senha: ' + error.message);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

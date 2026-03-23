@@ -1,0 +1,1416 @@
+/* Global Styles - Aprimorado */
+:root {
+    /* Light Theme */
+    --light-primary: #007bff; /* Azul vibrante para destaque */
+    --light-secondary: #0056b3; /* Tom mais escuro do azul para hover */
+    --light-bg: #f4f7f6; /* Fundo mais suave e moderno */
+    --light-card: #ffffff; /* Branco puro para cartões e modais */
+    --light-text: #333333; /* Texto preto mais suave e legível */
+    --light-border: #e0e0e0; /* Borda cinza clara e sutil */
+    --light-hover: #f0f0f0; /* Fundo cinza muito claro para hover */
+    --light-error: #dc3545; /* Vermelho padrão para erros */
+    --light-success: #28a745; /* Verde padrão para sucesso */
+    --light-warning: #ffc107; /* Amarelo para aviso/renovação */
+    --light-info: #17a2b8; /* Azul claro para informação/WhatsApp */
+    
+    /* Dark Theme - CORES AJUSTADAS PARA MELHOR LEGIBILIDADE */
+    --dark-primary: #64b5f6; /* Azul mais claro para destaque no tema escuro */
+    --dark-secondary: #42a5f5; /* Tom mais escuro do azul para hover */
+    --dark-bg: #1e1e2e; /* Fundo escuro profundo, ligeiramente mais claro */
+    --dark-card: #28283c; /* Cartões e modais em tom escuro, ligeiramente mais claro */
+    --dark-text: #e0e0e0; /* Texto claro para contraste - AJUSTADO */
+    --dark-border: #555577; /* Borda sutil no tema escuro, mais visível */
+    --dark-hover: #3a3a5a; /* Fundo para hover no tema escuro */
+    --dark-error: #e74c3c; /* Vermelho para erros */
+    --dark-success: #2ecc71; /* Verde para sucesso */
+    --dark-warning: #f1c40f; /* Amarelo para aviso */
+    --dark-info: #3498db; /* Azul claro para informação */
+}
+
+html, body {
+    height: 100%;
+    font-size: 16px; /* Base font size for better mobile readability */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased; /* Melhorar renderização de fontes */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--light-text);
+    transition: background-color 0.4s ease, color 0.4s ease; /* Transição mais suave */
+    position: relative;
+    line-height: 1.6; /* Melhorar legibilidade do texto */
+}
+
+body.dark-theme {
+    background-color: var(--dark-bg);
+    color: var(--dark-text); /* GARANTIDO */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Canvas para a animação de partículas */
+#particles-canvas {
+    position: fixed; /* Usar fixed para garantir que cubra toda a tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none; /* Não interferir com cliques */
+}
+
+/* Buttons - Aprimorado */
+.btn {
+    padding: 12px 24px; /* Aumentar padding para facilitar o toque */
+    border: none;
+    border-radius: 8px; /* Bordas mais arredondadas */
+    cursor: pointer;
+    font-size: 1rem; /* Tamanho de fonte responsivo */
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex; /* Para alinhar ícones e texto */
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espaçamento entre ícone e texto */
+}
+
+.btn-primary {
+    background-color: var(--light-primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); /* Sombra mais proeminente */
+}
+
+.btn-primary:hover {
+    background-color: var(--light-secondary);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+    transform: translateY(-2px); /* Efeito sutil ao hover */
+}
+
+.btn-secondary {
+    background-color: var(--light-card);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-hover);
+    border-color: var(--light-primary);
+    color: var(--light-primary);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--light-text);
+    font-size: 1.2rem; /* Tamanho de ícone responsivo */
+    cursor: pointer;
+    padding: 10px; /* Aumentar padding para facilitar o toque */
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+    background-color: rgba(0, 0, 0, 0.08); /* Sombra mais suave */
+    color: var(--light-primary);
+}
+
+.dark-theme .btn-icon:hover {
+    background-color: rgba(255, 255, 0, 0.08);
+}
+
+/* Forms - Aprimorado */
+.form-group {
+    margin-bottom: 20px; /* Aumentar espaçamento entre grupos de formulário */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px; /* Aumentar espaçamento para o label */
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--light-text);
+}
+.dark-theme .form-group label {
+    color: var(--dark-text); /* Garante que no tema escuro fique claro e visível */
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px; /* Aumentar padding para campos de input */
+    border: 1px solid var(--light-border);
+    border-radius: 8px; /* Bordas mais arredondadas */
+    font-size: 1rem;
+    background-color: var(--light-card);
+    color: var(--light-text);
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Sombra interna sutil */
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--light-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); /* Foco mais visível */
+}
+
+.dark-theme .form-group input,
+.dark-theme .form-group select,
+.dark-theme .form-group textarea {
+    border-color: var(--dark-border);
+    background-color: var(--dark-card);
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.dark-theme .form-group input:focus,
+.dark-theme .form-group select:focus,
+.dark-theme .form-group textarea:focus {
+    border-color: var(--dark-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column; /* Mobile-first: empilhar colunas */
+    gap: 20px; /* Espaçamento entre os grupos de formulário */
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0; /* Remover margin-bottom aqui, já que o gap do form-row cuida disso */
+}
+
+.date-input {
+    display: flex;
+    flex-direction: column; /* Empilhar input e botão no mobile */
+    gap: 10px;
+}
+
+.date-input input {
+    flex: 1;
+}
+
+/* New style for input with buttons */
+.input-with-buttons {
+    display: flex;
+    flex-direction: column; /* Empilhar no mobile */
+    gap: 10px;
+}
+
+.input-with-buttons select {
+    flex-grow: 1;
+    margin-right: 0;
+}
+
+.input-with-buttons .btn-icon {
+    flex-shrink: 0;
+    padding: 8px; /* Ajustar padding */
+    font-size: 1rem;
+    border-radius: 6px; /* Ajustar borda */
+    width: 100%; /* Ocupar largura total no mobile */
+}
+
+/* Login Page - Aprimorado */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px; /* Adicionar padding para telas pequenas */
+    position: relative;
+    z-index: 1;
+}
+
+.login-container {
+    width: 100%; /* Ocupar largura total no mobile */
+    max-width: 400px;
+    padding: 30px;
+    background-color: var(--light-card);
+    border-radius: 12px; /* Bordas mais arredondadas */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Sombra mais suave e profunda */
+    transition: all 0.3s ease;
+}
+
+.dark-theme .login-container {
+    background-color: var(--dark-card);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px; /* Aumentar espaçamento */
+}
+
+.login-header h1 {
+    font-size: 2rem; /* Tamanho de fonte responsivo */
+    margin-bottom: 10px;
+    color: var(--light-primary); /* Cor primária para o título */
+}
+
+.dark-theme .login-header h1 {
+    color: var(--dark-primary);
+}
+
+.login-header p {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+.dark-theme .login-header p {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.login-form {
+    margin-bottom: 20px;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 40px; /* Espaço para o ícone */
+}
+
+.password-input .fa-eye,
+.password-input .fa-eye-slash {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--light-text); /* Alterado para usar a variável de tema */
+    font-size: 1rem;
+}
+
+.dark-theme .password-input .fa-eye,
+.dark-theme .password-input .fa-eye-slash {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.login-form .btn-primary {
+    width: 100%; /* Botão de login ocupa largura total */
+    margin-top: 20px;
+}
+
+.login-options {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-options a {
+    color: var(--light-primary);
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.login-options a:hover {
+    color: var(--light-secondary);
+    text-decoration: underline;
+}
+
+.error-message {
+    color: var(--light-error);
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    padding: 10px;
+    background-color: rgba(220, 53, 69, 0.1);
+    border-radius: 8px;
+    border: 1px solid var(--light-error);
+}
+
+.dark-theme .error-message {
+    color: var(--dark-error);
+    background-color: rgba(231, 76, 60, 0.1);
+    border-color: var(--dark-error);
+}
+
+/* Dashboard Page - Aprimorado */
+.dashboard-header,
+.clients-header {
+    display: flex;
+    flex-direction: column; /* Mobile-first: empilhar elementos */
+    align-items: flex-start;
+    padding: 20px;
+    background-color: var(--light-card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Sombra mais suave */
+    transition: all 0.3s ease;
+    gap: 15px; /* Espaçamento entre os blocos do header */
+}
+
+.dark-theme .dashboard-header,
+.dark-theme .clients-header {
+    background-color: var(--dark-card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: column; /* Empilhar botões no mobile */
+    width: 100%; /* Ocupar largura total */
+    gap: 10px;
+}
+
+.header-actions .btn {
+    width: 100%; /* Botões ocupam largura total */
+}
+
+.header-left h1 {
+    font-size: 1.8rem; /* Tamanho de fonte responsivo */
+    margin-bottom: 5px;
+    color: var(--light-primary);
+}
+
+.dark-theme .header-left h1 {
+    color: var(--dark-primary);
+}
+
+.header-left p {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.dark-theme .header-left p {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.dashboard-main,
+.clients-main {
+    padding: 20px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-first: uma coluna */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: var(--light-card);
+    border-radius: 12px; /* Bordas mais arredondadas */
+    padding: 25px; /* Aumentar padding */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center; /* Centralizar conteúdo */
+}
+
+.dark-theme .card {
+    background-color: var(--dark-card);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 2.5rem; /* Ícones maiores */
+    color: var(--light-primary);
+    margin-bottom: 15px;
+}
+
+.dark-theme .card-icon {
+    color: var(--dark-primary);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.dark-theme .card h2 {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.card p {
+    color: var(--light-text); /* Alterado para usar a variável de tema */
+    font-size: 0.9rem;
+}
+
+.dark-theme .card p {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+/* Clients Page - Aprimorado */
+.client-form-container,
+.clients-list-container {
+    background-color: var(--light-card);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.dark-theme .client-form-container,
+.dark-theme .clients-list-container {
+    background-color: var(--dark-card);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.client-form-container h2,
+.clients-list-container h2 {
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    color: var(--light-primary);
+    text-align: center;
+}
+
+.dark-theme .client-form-container h2,
+.dark-theme .clients-list-container h2 {
+    color: var(--dark-primary);
+}
+
+/* Table Styles - Aprimorado */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Rolagem suave em iOS */
+    border-radius: 8px; /* Bordas arredondadas para a tabela */
+    border: 1px solid var(--light-border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Garantir que a tabela não fique muito estreita no mobile */
+}
+
+th, td {
+    padding: 15px 12px; /* Aumentar padding */
+    text-align: left;
+    border-bottom: 1px solid var(--light-border); /* Manter borda para separação */
+    font-size: 0.95rem;
+}
+
+/* Removido: .dark-theme th, .dark-theme td { border-bottom-color: var(--dark-border); color: var(--dark-text); } */
+/* A cor do texto será definida dinamicamente pelo JS ou herdada do body */
+
+th {
+    background-color: var(--light-primary);
+    color: white;
+    font-weight: 500;
+    position: sticky; /* Fixar cabeçalho ao rolar */
+    top: 0;
+    z-index: 10;
+}
+
+.dark-theme th {
+    background-color: var(--dark-primary);
+}
+
+tr:hover {
+    background-color: var(--light-hover);
+}
+
+.dark-theme tr:hover {
+    background-color: var(--dark-hover);
+}
+
+/* Ações da Tabela de Clientes - Aprimorado */
+td .action-btn {
+    padding: 10px; /* Aumentar padding para facilitar o toque */
+    font-size: 1.1rem; /* Ícones maiores */
+    border-radius: 6px; /* Bordas mais arredondadas */
+    margin: 0 4px;
+    min-width: 45px; /* Aumentar tamanho mínimo */
+    min-height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    background-color: var(--light-card);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+}
+
+.dark-theme td .action-btn {
+    background-color: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+td .action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Cores específicas para cada tipo de botão de ação */
+td .action-btn.renew {
+    background-color: var(--light-warning);
+    color: white;
+    border-color: var(--light-warning);
+}
+.dark-theme td .action-btn.renew {
+    background-color: var(--dark-warning);
+    border-color: var(--dark-warning);
+}
+td .action-btn.renew:hover {
+    background-color: #e0a800;
+    box-shadow: 0 4px 10px rgba(255, 193, 7, 0.3);
+}
+.dark-theme td .action-btn.renew:hover {
+    background-color: #d6890f;
+}
+
+td .action-btn.edit {
+    background-color: var(--light-primary);
+    color: white;
+    border-color: var(--light-primary);
+}
+.dark-theme td .action-btn.edit {
+    background-color: var(--dark-primary);
+    border-color: var(--dark-primary);
+}
+td .action-btn.edit:hover {
+    background-color: var(--light-secondary);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+.dark-theme td .action-btn.edit:hover {
+    background-color: var(--dark-secondary);
+}
+
+td .action-btn.whatsapp {
+    background-color: var(--light-success);
+    color: white;
+    border-color: var(--light-success);
+}
+.dark-theme td .action-btn.whatsapp {
+    background-color: var(--dark-success);
+    border-color: var(--dark-success);
+}
+td .action-btn.whatsapp:hover {
+    background-color: #218838;
+    box-shadow: 0 4.5px 10px rgba(40, 167, 69, 0.3);
+}
+.dark-theme td .action-btn.whatsapp:hover {
+    background-color: #209955;
+}
+
+td .action-btn.delete {
+    background-color: var(--light-error);
+    color: white;
+    border-color: var(--light-error);
+}
+.dark-theme td .action-btn.delete {
+    background-color: var(--dark-error);
+    border-color: var(--dark-error);
+}
+td .action-btn.delete:hover {
+    background-color: #c82333;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+.dark-theme td .action-btn.delete:hover {
+    background-color: #a93226;
+}
+
+/* Modal Styles - Aprimorado */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo mais escuro */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Padding para evitar que o modal toque as bordas */
+    overflow-y: auto; /* Permitir rolagem se o conteúdo for muito grande */
+}
+
+.modal-content {
+    background-color: var(--light-card);
+    border-radius: 12px; /* Bordas mais arredondadas */
+    width: 100%; /* Ocupar largura total no mobile */
+    max-width: 650px; /* Aumentar um pouco o max-width */
+    max-height: 95vh; /* Ajustar altura máxima */
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Sombra mais proeminente */
+    transition: all 0.3s ease;
+    transform: scale(0.95); /* Efeito de entrada sutil */
+    opacity: 0;
+    animation: modalFadeIn 0.3s forwards;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+@keyframes modalFadeIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.dark-theme .modal-content {
+    background-color: var(--dark-card);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px; /* Aumentar padding */
+    border-bottom: 1px solid var(--light-border);
+}
+
+.dark-theme .modal-header {
+    border-bottom-color: var(--dark-border);
+}
+
+.modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem; /* Tamanho de fonte responsivo */
+    color: var(--light-primary);
+}
+
+.dark-theme .modal-header h2 {
+    color: var(--dark-primary);
+}
+
+.close-modal {
+    font-size: 1.8rem; /* Ícone maior */
+    cursor: pointer;
+    color: var(--light-text); /* Alterado para usar a variável de tema */
+    transition: all 0.3s ease;
+}
+
+.dark-theme .close-modal {
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.close-modal:hover {
+    color: var(--light-error);
+    transform: rotate(90deg); /* Efeito de rotação */
+}
+
+.dark-theme .close-modal:hover {
+    color: var(--dark-error);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.settings-section {
+    background-color: var(--light-bg);
+    border-radius: 10px; /* Bordas mais arredondadas */
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--light-border);
+    transition: all 0.3s ease;
+}
+
+.dark-theme .settings-section {
+    background-color: var(--dark-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--dark-border);
+}
+
+.settings-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px; /* Aumentar espaçamento */
+    font-size: 1.3rem; /* Tamanho de fonte responsivo */
+    color: var(--light-primary);
+}
+
+.dark-theme .settings-section h3 {
+    color: var(--dark-primary);
+}
+
+/* Theme Section Specifics */
+.theme-section .theme-switch {
+    display: flex;
+    flex-direction: column; /* Empilhar botões no mobile */
+    gap: 10px;
+}
+
+.theme-section .theme-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px; /* Aumentar padding */
+    font-size: 1rem;
+    background-color: var(--light-card);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dark-theme .theme-section .theme-btn {
+    border-color: var(--dark-border);
+    background-color: var(--dark-card);
+    color: var(--dark-text); /* AJUSTADO */
+}
+
+.theme-btn.active {
+    background-color: var(--light-primary);
+    color: white;
+    border-color: var(--light-primary);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.dark-theme .theme-btn.active {
+    background-color: var(--dark-primary);
+    border-color: var(--dark-primary);
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2);
+}
+
+/* Account and Data Management Actions */
+.account-actions,
+.data-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Aumentar espaçamento */
+}
+
+.full-width-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px; /* Aumentar padding */
+    font-size: 1rem;
+}
+
+/* WhatsApp Section Specifics */
+.whatsapp-section textarea {
+    min-height: 180px; /* Aumentar altura mínima */
+    margin-bottom: 15px;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dark-theme .whatsapp-section textarea {
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.08);
+    color: var(--dark-text);
+}
+
+.whatsapp-section .hint-text {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.5;
+}
+
+.dark-theme .whatsapp-section .hint-text {
+    color: var(--dark-text);
+}
+
+/* About Section */
+.about-section p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.about-section .text-muted {
+    font-size: 0.8rem;
+    color: #eceaea;
+}
+
+.dark-theme .about-section .text-muted {
+    color: var(--dark-text);
+}
+
+/* Toggle Switch for Checkbox */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px; /* Aumentar largura */
+    height: 28px; /* Aumentar altura */
+    margin-left: 15px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.toggle-switch .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px; /* Aumentar tamanho do círculo */
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: var(--light-primary);
+}
+
+.dark-theme .toggle-switch input:checked + .slider {
+    background-color: var(--dark-primary);
+}
+
+.toggle-switch input:focus + .slider {
+    box-shadow: 0 0 1px var(--light-primary);
+}
+
+.toggle-switch input:checked + .slider:before {
+    transform: translateX(20px); /* Ajustar translação */
+}
+
+/* NEW STYLES FOR DUE DATE ALERTS SECTION - Aprimorado */
+.alert-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-first: uma coluna */
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.alert-setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Aumentar espaçamento */
+    padding: 18px; /* Aumentar padding */
+    border: 1px solid var(--light-border);
+    border-radius: 10px;
+    background-color: var(--light-card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dark-theme .alert-setting-item {
+    border-color: var(--dark-border);
+    background-color: var(--dark-card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alert-setting-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--light-text);
+}
+
+.dark-theme .alert-setting-label {
+    color: var(--dark-text);
+}
+
+.alert-setting-label i {
+    font-size: 1.3rem; /* Ícone maior */
+    color: var(--light-primary);
+}
+
+.dark-theme .alert-setting-label i {
+    color: var(--dark-primary);
+}
+
+.alert-setting-item input[type="color"] {
+    width: 100%;
+    height: 45px; /* Aumentar altura */
+    border: 1px solid var(--light-border);
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+}
+
+.dark-theme .alert-setting-item input[type="color"] {
+    border-color: var(--dark-border);
+}
+
+.alert-setting-item .days-input {
+    width: 80px; /* Largura fixa para o input de dias */
+    text-align: center;
+    margin-left: auto; /* Empurrar para a direita */
+    padding: 8px; /* Ajustar padding */
+    border-radius: 6px;
+}
+
+.alert-setting-item .days-label {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.dark-theme .alert-setting-item .days-label {
+    color: var(--dark-text);
+}
+
+/* Items List (for Apps/Servers Modals) */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* NOVO: Estilos para o item do card (aplicado a .item-card) */
+.item-card {
+    display: flex;
+    flex-direction: column; /* Empilha o conteúdo do card em telas pequenas */
+    align-items: flex-start; /* Alinha o conteúdo à esquerda */
+    gap: 15px; /* Espaçamento entre o conteúdo e os botões */
+    padding: 15px;
+    background-color: var(--light-bg);
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    width: 100%; /* Garante que o card ocupe a largura total disponível */
+}
+
+.dark-theme .item-card {
+    background-color: var(--dark-bg);
+    border-color: var(--dark-border);
+}
+
+.item-card strong {
+    font-size: 1.05rem;
+    color: var(--light-text);
+}
+
+.dark-theme .item-card strong {
+    color: var(--dark-text);
+}
+
+.item-card .text-muted {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.dark-theme .item-card .text-muted {
+    color: var(--dark-text);
+}
+
+/* NOVO: Estilos para o container de ações dentro do item do card */
+.item-actions {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha */
+    gap: 8px; /* Espaçamento entre os botões */
+    width: 100%; /* Ocupa a largura total disponível para quebrar a linha corretamente */
+    justify-content: flex-start; /* Alinha os botões ao início da linha */
+}
+
+.item-actions button {
+    flex-shrink: 0; /* Impede que os botões encolham */
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Impede que o texto do botão quebre em várias linhas */
+}
+
+.dark-theme .item-actions button {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-secondary);
+}
+
+.item-actions button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Specific styles for "Abrir" buttons (Apps and Servers) */
+.item-actions .open-app,
+.item-actions .open-server {
+    background-color: var(--light-info); /* Azul claro para informação/abrir */
+    color: white;
+    border: 1px solid var(--light-info);
+}
+
+.dark-theme .item-actions .open-app,
+.dark-theme .item-actions .open-server {
+    background-color: var(--dark-info);
+    border-color: var(--dark-info);
+}
+
+.item-actions .open-app:hover,
+.item-actions .open-server:hover {
+    background-color: #138496; /* Tom mais escuro no hover */
+    box-shadow: 0 1px 5px rgba(23, 162, 184, 0.3);
+}
+
+.dark-theme .item-actions .open-app:hover,
+.dark-theme .item-actions .open-server:hover {
+    background-color: #2874a6;
+}
+
+/* Specific styles for "Editar" buttons (Servers) */
+.item-actions .edit-server-btn {
+    background-color: var(--light-primary); /* Azul primário para editar */
+    color: white;
+    border: 1px solid var(--light-primary);
+}
+
+.dark-theme .item-actions .edit-server-btn {
+    background-color: var(--dark-primary);
+    border-color: var(--dark-primary);
+}
+
+.item-actions .edit-server-btn:hover {
+    background-color: var(--light-secondary);
+    box-shadow: 0 1px 5px rgba(0, 123, 255, 0.3);
+}
+
+.dark-theme .item-actions .edit-server-btn:hover {
+    background-color: var(--dark-secondary);
+}
+
+/* Specific styles for "Ver Custo" button (Servers) */
+.item-actions .view-cost-server {
+    background-color: var(--light-info); /* Azul claro para ver custo */
+    color: white;
+    border: 1px solid var(--light-info);
+}
+
+.dark-theme .item-actions .view-cost-server {
+    background-color: var(--dark-info);
+    border-color: var(--dark-info);
+}
+
+.item-actions .view-cost-server:hover {
+    background-color: #138496; /* Tom mais escuro no hover */
+    box-shadow: 0 1px 5px rgba(23, 162, 184, 0.3);
+}
+
+.dark-theme .item-actions .view-cost-server:hover {
+    background-color: #2874a6;
+}
+
+/* Specific styles for "Registrar Custo" button (Servers - if implemented) */
+.item-actions .register-cost-server {
+    background-color: var(--light-success); /* Verde para indicar adição/registro */
+    color: white;
+    border: 1px solid var(--light-success);
+}
+
+.dark-theme .item-actions .register-cost-server {
+    background-color: var(--dark-success);
+    border-color: var(--dark-success);
+}
+
+.item-actions .register-cost-server:hover {
+    background-color: #218838; /* Tom mais escuro no hover */
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+}
+
+.dark-theme .item-actions .register-cost-server:hover {
+    background-color: #209955;
+}
+
+/* Specific styles for "Excluir" buttons (Apps and Servers) */
+.item-actions .delete-item {
+    background-color: var(--light-error); /* Vermelho para excluir */
+    color: white;
+    border: 1px solid var(--light-error);
+}
+
+.dark-theme .item-actions .delete-item {
+    background-color: var(--dark-error);
+    border-color: var(--dark-error);
+}
+
+.item-actions .delete-item:hover {
+    background-color: #c82333; /* Tom mais escuro no hover */
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.3);
+}
+
+.dark-theme .item-actions .delete-item:hover {
+    background-color: #a93226;
+}
+
+
+/* Media Queries for Desktop (min-width) */
+@media (min-width: 768px) {
+    /* Global */
+    html, body {
+        font-size: 17px; /* Aumentar um pouco a fonte base para desktop */
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .btn-icon {
+        padding: 8px;
+        font-size: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+
+    .form-row {
+        flex-direction: row; /* Voltar para colunas no desktop */
+        gap: 15px;
+    }
+
+    .date-input {
+        flex-direction: row; /* Voltar para linha no desktop */
+    }
+
+    .input-with-buttons {
+        flex-direction: row; /* Voltar para linha no desktop */
+        gap: 5px;
+    }
+
+    .input-with-buttons .btn-icon {
+        width: auto; /* Remover largura total */
+        padding: 6px;
+        font-size: 1rem;
+    }
+
+    /* Login Page */
+    .login-container {
+        padding: 40px;
+    }
+
+    .login-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .login-form .btn-primary {
+        width: auto; /* Botão de login não ocupa largura total */
+    }
+
+    /* Dashboard Page */
+    .dashboard-header,
+    .clients-header {
+        flex-direction: row; /* Voltar para linha no desktop */
+        align-items: center;
+        padding: 20px 40px; /* Aumentar padding horizontal */
+    }
+
+    .header-actions {
+        flex-direction: row; /* Voltar para linha no desktop */
+        width: auto;
+    }
+
+    .header-actions .btn {
+        width: auto;
+    }
+
+    .header-left h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Mais colunas */
+        gap: 25px;
+    }
+
+    .card {
+        padding: 30px;
+    }
+
+    .card-icon {
+        font-size: 3rem;
+    }
+
+    .card h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Clients Page */
+    .client-form-container,
+    .clients-list-container {
+        padding: 30px;
+    }
+
+    .client-form-container h2,
+    .clients-list-container h2 {
+        font-size: 1.8rem;
+        text-align: left; /* Alinhar à esquerda no desktop */
+    }
+
+    /* Table */
+    th, td {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+
+    td .action-btn {
+        padding: 8px 12px;
+        font-size: 1rem;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    /* Modals */
+    .modal-content {
+        padding: 0; /* Remover padding do modal-content, o padding será no body */
+    }
+
+    .modal-header {
+        padding: 20px 30px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .close-modal {
+        font-size: 1.5rem;
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .settings-section {
+        padding: 25px;
+    }
+
+    .settings-section h3 {
+        font-size: 1.4rem;
+    }
+
+    .theme-section .theme-switch {
+        flex-direction: row; /* Voltar para linha no desktop */
+    }
+
+    .theme-section .theme-btn {
+        padding: 12px;
+    }
+
+    .full-width-btn {
+        padding: 12px;
+    }
+
+    .whatsapp-section textarea {
+        min-height: 150px;
+    }
+
+    .toggle-switch {
+        width: 40px;
+        height: 24px;
+    }
+
+    .toggle-switch .slider:before {
+        height: 16px;
+        width: 16px;
+    }
+
+    .toggle-switch input:checked + .slider:before {
+        transform: translateX(16px);
+    }
+
+    .alert-settings-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Mais colunas */
+    }
+
+    .alert-setting-item {
+        flex-direction: row; /* Voltar para linha */
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+    }
+
+    .alert-setting-item .days-input {
+        margin-left: 10px; /* Ajustar margem */
+    }
+
+    /* NOVO: Media Query para .item-card e .item-actions no desktop */
+    .item-card {
+        flex-direction: row; /* Volta para linha no desktop */
+        align-items: center;
+        justify-content: space-between; /* Distribui o conteúdo e as ações */
+        gap: 15px; /* Espaçamento entre os elementos do card */
+    }
+
+    .item-card > div:first-child { /* O div que contém o nome, URL, preço, etc. */
+        flex-grow: 1; /* Permite que o conteúdo cresça e ocupe o espaço disponível */
+    }
+
+    .item-actions {
+        flex-wrap: nowrap; /* Botões ficam na mesma linha no desktop */
+        width: auto; /* Largura automática para os botões */
+    }
+
+    .item-actions button {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Media Queries for Larger Desktops */
+@media (min-width: 1024px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no desktop maior */
+    }
+}
+
+/* Removido: Adicionado para garantir que os botões se ajustem em telas menores */
+/* As regras foram movidas para as definições de .item-card e .item-actions */
+/* @media (max-width: 767px) {
+    .item-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .item-actions button {
+        width: 100%;
+    }
+
+    .item-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+} */
