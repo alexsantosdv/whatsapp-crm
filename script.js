@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function getWhatsAppApiBase() {
     const customBase = window.WHATSAPP_API_BASE || localStorage.getItem('whatsappApiBase');
-    const baseUrl = customBase || 'https://whatsapp-crm-production-7d91.up.railway.app';
+    const baseUrl = customBase || 'https://whatsapp-crm-production-eef9.up.railway.app';
     return `${baseUrl.replace(/\/$/, '')}/api/whatsapp`;
 }
 

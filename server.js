@@ -58,7 +58,7 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
 
 app.use(cors({
     origin(origin, callback) {
-        if (!origin) {
+        if (!origin || origin === 'null') {
             callback(null, true);
             return;
         }
