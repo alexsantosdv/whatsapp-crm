@@ -691,7 +691,7 @@
 
                 try {
                     const token = await user.getIdToken();
-                    const response = await fetch('http://localhost:3000/api/whatsapp/send-message', {
+                    const response = await fetch(`${getWhatsAppApiBase()}/send-message`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

@@ -237,7 +237,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // Funções de Carregamento e Gerenciamento de Dados (Globalizadas)
 
 function getWhatsAppApiBase() {
-    return 'http://localhost:3000/api/whatsapp';
+    const customBase = window.WHATSAPP_API_BASE || localStorage.getItem('whatsappApiBase');
+    const baseUrl = customBase || 'https://whatsapp-crm-production-7d91.up.railway.app';
+    return `${baseUrl.replace(/\/$/, '')}/api/whatsapp`;
 }
 
 async function getFirebaseAuthHeaders() {

@@ -8,6 +8,14 @@ const admin = require('firebase-admin');
 const cors = require('cors');
 
 function loadServiceAccount() {
+    if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+        try {
+            return JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+        } catch (error) {
+            throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON invalido.');
+        }
+    }
+
     const candidates = [
         path.join(__dirname, 'serviceAccountKey.json'),
         path.join(__dirname, 'serviceaccountkey.json.json')
